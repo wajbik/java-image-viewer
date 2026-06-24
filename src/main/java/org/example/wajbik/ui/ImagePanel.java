@@ -1,20 +1,32 @@
-
 package org.example.wajbik.ui;
 
 import javax.swing.JPanel;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 
 public class ImagePanel extends JPanel {
 
+    private BufferedImage image;
+
     public ImagePanel() {
-        setDoubleBuffered(true); // smoother rendering later
+        setDoubleBuffered(true);
+    }
+
+    public void setImage(BufferedImage image) {
+        this.image = image;
+        repaint();
     }
 
     @Override
     protected void paintComponent(Graphics g) {
+
         super.paintComponent(g);
 
-        // Placeholder (we will draw images here later)
-        g.drawString("No image loaded", 20, 20);
+        if (image == null) {
+            g.drawString("No image loaded", 20, 20);
+            return;
+        }
+
+        g.drawImage(image, 0, 0, null);
     }
 }

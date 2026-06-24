@@ -6,13 +6,26 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import static java.nio.file.Files.exists;
+
 public class ImageLoader {
 
     public BufferedImage load(Path path) throws IOException {
 
-        File file = path.toFile();
+        if (path == null) {
+            throw new IOException("Path is null");
+        }
 
-        // Only read operation → safe design principle
-        return ImageIO.read(file);
+        if (!exists(path)) {
+            throw new IOException("File does not exist");
+        }
+
+        BufferedImage image = ImageIO.read(path.toFile());
+
+        if (image == null) {
+            throw new IOException("Unsupported image format");
+        }
+
+        return image;
     }
 }
